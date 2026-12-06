@@ -5,10 +5,15 @@
 // surface the drag started from. A normal window created by the same process right after that actor goes
 // away is the detached tab.
 // Timing, measured on Mutter 51:
-//  - the size is requested at `window-created`, so it travels in the first configure and the first frame is
-//    already right (requested at `shown`, the window is painted ~100 ms at its default size and place);
-//  - the position is applied at `shown`: Mutter's own placement runs just before and overrides anything sent
-//    earlier. A plain move takes effect at once, before the first frame.
+//  - size and position are applied together at `shown`, when the window is ready. Nothing may move or resize a
+//    Wayland window at `window-created`: it is not ready then (window.c: priv->is_ready), Mutter sends a configure
+//    before the first commit, the first commit then finds a configure already sent (meta-wayland-xdg-shell.c:
+//    has_initial_config), the window is never marked ready and every later commit of its client logs `runtime check
+//    failed: (priv->is_ready)` (967 lines in an hour in a test run);
+//  - the cost is a short time at the client's default size: the client answers the size request after its first frame.
+//    Setting the size in the initial configuration (the `configure` signal, MetaWindowConfig.set_rect) was tried and
+//    does not give the size: Mutter 51 sent configure(1, work area height) for it;
+//  - Mutter's own placement runs just before `shown` and overrides anything sent earlier.
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Meta from 'gi://Meta';
@@ -89,10 +94,6 @@ export class DropPlacer {
             return;
         const {anchor, workArea, originSize} = this._drop;
         this._drop = null;
-        if (originSize) {
-            const g = dropGeometry({anchor, size: originSize, workArea});
-            win.move_resize_frame(true, g.x, g.y, g.width, g.height);
-        }
         const forget = () => {
             this._pending.get(win)?.forEach(id => win.disconnect(id));
             this._pending.delete(win);
@@ -101,8 +102,11 @@ export class DropPlacer {
             win.connect('shown', () => {
                 forget();
                 const rect = win.get_frame_rect();
-                const g = dropGeometry({anchor, size: {width: rect.width, height: rect.height}, workArea});
-                win.move_frame(true, g.x, g.y);
+                const g = dropGeometry({anchor, size: originSize ?? {width: rect.width, height: rect.height}, workArea});
+                if (originSize)
+                    win.move_resize_frame(true, g.x, g.y, g.width, g.height);
+                else
+                    win.move_frame(true, g.x, g.y);
             }),
             win.connect('unmanaged', forget),
         ]);

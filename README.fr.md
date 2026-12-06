@@ -21,9 +21,8 @@ curl -fsSL https://raw.githubusercontent.com/maximeallanic/window-magnet/main/in
 ```
 
 **GNOME Shell 50 et 51.** Sous Wayland, déconnectez-vous puis reconnectez-vous une fois après la première
-installation. Cette commande télécharge la version 0.1.0 depuis GitHub : tant qu'elle n'est pas publiée, la commande
-s'arrête sur une erreur de téléchargement ; [installez depuis les sources](#depuis-les-sources) en attendant. Pas
-encore sur extensions.gnome.org.
+installation. La commande télécharge le dernier zip publié sur GitHub et vérifie son SHA-256. Pas encore sur
+extensions.gnome.org.
 
 ## Pourquoi celle-ci
 
@@ -78,11 +77,11 @@ fenêtre pendant un glisser peuvent se contrarier.
 curl -fsSL https://raw.githubusercontent.com/maximeallanic/window-magnet/main/install.sh | bash
 ```
 
-Le script télécharge depuis GitHub le zip de la version épinglée (0.1.0), vérifie son SHA-256 contre la valeur écrite
+Le script télécharge depuis GitHub le zip de la version épinglée, vérifie son SHA-256 contre la valeur écrite
 dans `install.sh`, l'installe pour votre utilisateur avec `gnome-extensions install` et l'active. Ni root, ni outils
 de compilation. Sous Wayland, **déconnectez-vous puis reconnectez-vous une fois** après la première installation :
 GNOME Shell découvre les nouvelles extensions à l'ouverture de session. Le script est court et commenté ; lisez-le
-d'abord si vous préférez. Il fonctionne une fois la version 0.1.0 publiée sur GitHub.
+d'abord si vous préférez.
 
 ### Depuis les sources
 
@@ -158,7 +157,7 @@ gsettings --schemadir ~/.local/share/gnome-shell/extensions/window-magnet@maxime
 | 50 | Pris en charge, testé (GNOME Shell 50.5 imbriqué, Debian testing) |
 | 49 et avant | Non déclaré : GNOME refuse de la charger |
 
-- **Version 0.1.0, première publication** : couverte par des tests unitaires et par un test de bout en bout dans un
+- **Version 0.2** : couverte par des tests unitaires et par un test de bout en bout dans un
   GNOME Shell imbriqué (50 et 51) qui fait glisser de vraies fenêtres ; pas encore essayée sur beaucoup de machines.
   Les autres distributions en GNOME Shell 50 ou 51 devraient fonctionner, et les retours sont bienvenus.
 - **Pas encore sur extensions.gnome.org** ([liste de contrôle](docs/extensions-gnome-org.md), en anglais).

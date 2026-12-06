@@ -55,9 +55,10 @@ naming any app:
 - Size: the size of the window the tab came from, reduced to the work area if needed. If that window was maximized
   or full screen, the app's default size is kept. Mutter does not expose half-screen tiling to GJS: a tab from a
   half-screen window opens floating at the same size.
-- Timing (measured on Mutter 51): the size is requested at `window-created`, so it travels in the first configure and
-  the first frame is already right; the position is applied at `shown`, because Mutter's own placement runs just
-  before and overrides anything sent earlier.
+- Timing (measured on Mutter 51): size and position are both applied at `shown`, when the window is ready. Nothing may
+  move or resize a Wayland window at `window-created`: it is not ready yet, and doing so leaves it permanently
+  "not ready" (every later commit logs `runtime check failed: (priv->is_ready)`). The cost is a short time at the app's
+  default size before the window jumps to the right place and size.
 
 The behaviour can be turned off with the *Open dropped tabs where they are dropped* switch (`place-dropped-tabs`).
 

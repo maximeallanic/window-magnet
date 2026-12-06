@@ -19,9 +19,8 @@ the first one, then it is pulled away, snapped to the left edge of the screen an
 curl -fsSL https://raw.githubusercontent.com/maximeallanic/window-magnet/main/install.sh | bash
 ```
 
-**GNOME Shell 50 and 51.** On Wayland, log out and back in once after the first install. This command downloads the
-v0.1.0 release from GitHub: until that release is published it stops with a download error, so
-[install from source](#from-source) instead. Not on extensions.gnome.org yet.
+**GNOME Shell 50 and 51.** On Wayland, log out and back in once after the first install. The command downloads the
+latest release zip from GitHub and checks its SHA-256. Not on extensions.gnome.org yet.
 
 ## Why this one
 
@@ -72,11 +71,10 @@ a drag may fight.
 curl -fsSL https://raw.githubusercontent.com/maximeallanic/window-magnet/main/install.sh | bash
 ```
 
-The script downloads the release zip of the pinned version (0.1.0) from GitHub, checks its SHA-256 against the value
+The script downloads the release zip of the pinned version from GitHub, checks its SHA-256 against the value
 written in `install.sh`, installs it for your user with `gnome-extensions install` and enables it. No root, no build
 tools. On Wayland, **log out and back in once** after the first install: GNOME Shell discovers new extensions at login.
-The script is short and commented; read it first if you prefer. It works once the v0.1.0 release is published on
-GitHub.
+The script is short and commented; read it first if you prefer.
 
 ### From source
 
@@ -148,7 +146,7 @@ gsettings --schemadir ~/.local/share/gnome-shell/extensions/window-magnet@maxime
 | 50 | Supported, tested (nested GNOME Shell 50.5 from Debian testing) |
 | 49 and older | Not declared: GNOME will not load it |
 
-- **Version 0.1.0, first release**: covered by unit tests and by an end-to-end run in a nested GNOME Shell (50 and 51)
+- **Version 0.2**: covered by unit tests and by an end-to-end run in a nested GNOME Shell (50 and 51)
   that drags real windows; not yet tried on many machines. Other distributions running GNOME Shell 50 or 51 should
   work, and reports are welcome.
 - **Not on extensions.gnome.org yet** ([checklist](docs/extensions-gnome-org.md)).

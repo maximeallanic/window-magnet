@@ -6,7 +6,7 @@
     "50",
     "51"
   ],
-  "version-name": "0.1.0",
+  "version-name": "0.2.0",
   "url": "https://github.com/maximeallanic/window-magnet",
   "settings-schema": "org.gnome.shell.extensions.window-magnet",
   "gettext-domain": "window-magnet"

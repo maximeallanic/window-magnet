@@ -15,9 +15,9 @@ set -euo pipefail
 
 UUID=window-magnet@maximeallanic.github.io
 REPO=maximeallanic/window-magnet
-VERSION=0.1.0
+VERSION=0.2.0
 # SHA-256 of the release zip of $VERSION (scripts/release.sh writes it; the release workflow checks the uploaded zip).
-ZIP_SHA256=f9e01990f2b8e9134a3235316363afcfe332ada64054ce3eab920841e026036c
+ZIP_SHA256=a8b71b7fd8bbbf09eddee4d658340550e0249621067198332a47b1f1e8dd213d
 SUPPORTED_SHELL=(50 51)
 
 from_source=0; zip_file=''; enable=1; dry=0
